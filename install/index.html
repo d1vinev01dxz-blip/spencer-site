@@ -64,13 +64,23 @@
                     ✅ includes/schema.php exists                                    </div>
                             <div class="step step-ok">
                     ✅ data/game_registry.json exists                                    </div>
-                            <div class="step step-fail">
-                    ❌ Database connection                                            <div class="muted" style="margin-top:0.25rem;">Database connection failed. Please try again later.</div>
-                                    </div>
+                            <div class="step step-ok">
+                    ✅ Database connection                                    </div>
             
-                            <div class="step step-fail" style="margin-top:1rem;">
-                    <strong>Cannot proceed.</strong> Fix the database connection issue in your .env file, then refresh this page.
-                </div>
+                            <form method="POST" style="margin-top:1.5rem;">
+                    <input type="hidden" name="step" value="run">
+                                            <p class="muted">No ADMIN_SETUP_PASSWORD set in .env. Use the one-time token below:</p>
+                        <div class="token-box">f348531d2807a4e496dfd40442a6caef</div>
+                        <input type="hidden" name="token" value="f348531d2807a4e496dfd40442a6caef">
+                    
+                    <label for="admin_username">Admin Username</label>
+                    <input type="text" id="admin_username" name="admin_username" value="admin" pattern="[a-zA-Z0-9_-]{3,30}" required>
+
+                    <label for="admin_password">Admin Password (leave blank to auto-generate)</label>
+                    <input type="password" id="admin_password" name="admin_password" minlength="8" placeholder="Auto-generate if blank">
+
+                    <button type="submit">Run Setup →</button>
+                </form>
             
             </div>
 </div>
